@@ -1,0 +1,113 @@
+/* ==========================================================================
+   مستوصف حياة Design System Tokens
+   Ported from the original clinic system CSS variables.
+   ========================================================================== */
+
+:root {
+  /* Brand & Healthcare Primary Palette */
+  --primary: #006952;
+  --primary-accent: #0f9f7f;
+  --primary-dark: #087a63;
+  --primary-container: #008469;
+  --primary-container-light: #ddf5ee;
+  --on-primary: #ffffff;
+  --on-primary-container: #f5fff9;
+  --primary-fixed: #81f8d3;
+  --primary-fixed-dim: #63dbb7;
+  --on-primary-fixed: #002118;
+  --on-primary-fixed-variant: #00513f;
+
+  /* Secondary Healthcare Teal */
+  --secondary: #3e665c;
+  --secondary-container: #c0ecdf;
+  --on-secondary: #ffffff;
+  --on-secondary-container: #446c62;
+
+  /* Tertiary Teal */
+  --tertiary: #116858;
+  --tertiary-container: #348171;
+  --on-tertiary: #ffffff;
+  --on-tertiary-container: #f4fffa;
+
+  /* Neutral Backgrounds & Clean Surfaces */
+  --background: #ebfdf9;
+  --surface: #ebfdf9;
+  --surface-bright: #ebfdf9;
+  --surface-dim: #cbdeda;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #e5f8f3;
+  --surface-container: #dff2ee;
+  --surface-container-high: #daece8;
+  --surface-container-highest: #d4e6e2;
+
+  /* Text & On-Surface Colors */
+  --on-background: #0e1e1c;
+  --on-surface: #0e1e1c;
+  --on-surface-variant: #3d4944;
+  --on-surface-muted: #8a9996;
+  --inverse-surface: #233331;
+  --inverse-on-surface: #e2f5f1;
+
+  /* Borders & Outlines */
+  --outline: #6d7a74;
+  --outline-variant: #bccac3;
+  --border-subtle: #e4ebe9;
+
+  /* Healthcare Status Colors */
+  --status-success: #16a36a;
+  --status-warning: #f5a524;
+  --status-error: #d64545;
+  --status-info: #3b82f6;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error: #ffffff;
+  --on-error-container: #93000a;
+
+  /* Typography */
+  --font-family-arabic: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-latin: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+
+  /* Spacing Scale (8px system) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08);
+  --shadow-2xl: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+
+  /* Layout */
+  --sidebar-width: 288px;
+  --header-height: 64px;
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
