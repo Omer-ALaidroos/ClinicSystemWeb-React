@@ -19,7 +19,8 @@ const NAV_CONFIG = {
     badgeDesc: 'فرع الرياض الرئيسي',
     links: [
       { to: '/admin/dashboard', label: 'لوحة التحكم', icon: 'dashboard' },
-      { to: '/admin/doctors', label: 'الأطباء والتخصصات', icon: 'stethoscope' },
+      { to: '/admin/doctors', label: 'الأطباء والعيادات', icon: 'stethoscope' },
+      { to: '/admin/speciality', label: 'التخصصات الطبية', icon: 'medical_services' },
       { to: '/admin/appointments', label: 'المواعيد والحجوزات', icon: 'calendar_month' },
       { to: '/admin/reports', label: 'السجلات والتقارير', icon: 'clinical_notes' },
       { to: '/admin/settings', label: 'الإعدادات', icon: 'settings' },

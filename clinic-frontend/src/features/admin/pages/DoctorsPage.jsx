@@ -13,6 +13,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Chip from '@mui/material/Chip';
 import Button from '@mui/material/Button';
+import { NavLink } from 'react-router';
 
 const doctorsList = [
   { id: 1, name: 'د. سارة الكندري', specialty: 'أمراض القلب والشرايين', email: 'dr.sarah@hayatclinic.org', room: 'الجناح A1', status: 'نشط' },
@@ -34,14 +35,26 @@ export default function DoctorsPage() {
           </Typography>
         </Box>
 
-        <Button
-          variant="contained"
-          color="primary"
-          startIcon={<span className="material-symbols-outlined">add</span>}
-          sx={{ fontWeight: 700 }}
-        >
-          إضافة طبيب جديد
-        </Button>
+        <Box sx={{ display: 'flex', gap: 1.5 }}>
+          <Button
+            component={NavLink}
+            to="/admin/speciality"
+            variant="outlined"
+            color="primary"
+            startIcon={<span className="material-symbols-outlined">medical_services</span>}
+            sx={{ fontWeight: 700 }}
+          >
+            التخصصات الطبية
+          </Button>
+          <Button
+            variant="contained"
+            color="primary"
+            startIcon={<span className="material-symbols-outlined">add</span>}
+            sx={{ fontWeight: 700 }}
+          >
+            إضافة طبيب جديد
+          </Button>
+        </Box>
       </Box>
 
       <TableContainer
