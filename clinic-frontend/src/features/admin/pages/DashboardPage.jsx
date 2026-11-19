@@ -9,13 +9,18 @@ import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import { NavLink } from 'react-router';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import HourglassTopIcon from '@mui/icons-material/HourglassTop';
+import EmergencyIcon from '@mui/icons-material/Emergency';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
 
 const statsCards = [
   {
     title: 'إجمالي مواعيد اليوم',
     value: '48',
     sub: 'مكتمل: 32 · متبقي: 16',
-    icon: 'calendar_month',
+    icon: CalendarMonthIcon,
     color: '#006952',
     bg: '#ddf5ee',
   },
@@ -23,7 +28,7 @@ const statsCards = [
     title: 'الأطباء المناوبون',
     value: '12',
     sub: 'في 6 تخصصات سريرية',
-    icon: 'stethoscope',
+    icon: MedicalServicesIcon,
     color: '#0f9f7f',
     bg: '#e5f8f3',
   },
@@ -31,7 +36,7 @@ const statsCards = [
     title: 'المرضى في الانتظار',
     value: '7',
     sub: 'متوسط الانتظار: 14 دقيقة',
-    icon: 'hourglass_top',
+    icon: HourglassTopIcon,
     color: '#f5a524',
     bg: '#fef3e2',
   },
@@ -39,7 +44,7 @@ const statsCards = [
     title: 'حالات الطوارئ الموجهة',
     value: '3',
     sub: 'تم التعامل معها فوراً',
-    icon: 'emergency',
+    icon: EmergencyIcon,
     color: '#ba1a1a',
     bg: '#ffdad6',
   },
@@ -73,7 +78,7 @@ export default function AdminDashboardPage() {
             to="/admin/doctors"
             variant="contained"
             color="primary"
-            startIcon={<span className="material-symbols-outlined">person_add</span>}
+            startIcon={<PersonAddIcon />}
             sx={{ fontWeight: 700 }}
           >
             إدارة الأطباء
@@ -83,52 +88,53 @@ export default function AdminDashboardPage() {
 
       {/* KPI Stats Grid */}
       <Grid container spacing={2.5}>
-        {statsCards.map((stat) => (
-          <Grid key={stat.title} size={{ xs: 12, sm: 6, lg: 3 }}>
-            <Paper
-              elevation={0}
-              sx={{
-                p: 2.5,
-                borderRadius: '16px',
-                bgcolor: '#ffffff',
-                border: '1px solid var(--border-subtle, #e4ebe9)',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 2,
-              }}
-            >
-              <Box
+        {statsCards.map((stat) => {
+          const StatIcon = stat.icon;
+          return (
+            <Grid key={stat.title} size={{ xs: 12, sm: 6, lg: 3 }}>
+              <Paper
+                elevation={0}
                 sx={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: '12px',
-                  bgcolor: stat.bg,
-                  color: stat.color,
+                  p: 2.5,
+                  borderRadius: '16px',
+                  bgcolor: '#ffffff',
+                  border: '1px solid var(--border-subtle, #e4ebe9)',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
+                  gap: 2,
                 }}
               >
-                <span className="material-symbols-outlined" style={{ fontSize: 28 }}>
-                  {stat.icon}
-                </span>
-              </Box>
-              <Box>
-                <Typography sx={{ fontSize: '0.8rem', color: 'text.secondary', fontWeight: 600 }}>
-                  {stat.title}
-                </Typography>
-                <Typography sx={{ fontSize: '1.6rem', fontWeight: 800, color: 'text.primary', lineHeight: 1.2 }}>
-                  {stat.value}
-                </Typography>
-                <Typography sx={{ fontSize: '0.725rem', color: 'text.secondary', mt: 0.25 }}>
-                  {stat.sub}
-                </Typography>
-              </Box>
-            </Paper>
-          </Grid>
-        ))}
+                <Box
+                  sx={{
+                    width: 52,
+                    height: 52,
+                    borderRadius: '12px',
+                    bgcolor: stat.bg,
+                    color: stat.color,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <StatIcon sx={{ fontSize: 28 }} />
+                </Box>
+                <Box>
+                  <Typography sx={{ fontSize: '0.8rem', color: 'text.secondary', fontWeight: 600 }}>
+                    {stat.title}
+                  </Typography>
+                  <Typography sx={{ fontSize: '1.6rem', fontWeight: 800, color: 'text.primary', lineHeight: 1.2 }}>
+                    {stat.value}
+                  </Typography>
+                  <Typography sx={{ fontSize: '0.725rem', color: 'text.secondary', mt: 0.25 }}>
+                    {stat.sub}
+                  </Typography>
+                </Box>
+              </Paper>
+            </Grid>
+          );
+        })}
       </Grid>
 
       {/* Active Clinics Section */}

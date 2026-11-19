@@ -8,6 +8,7 @@ import Paper from '@mui/material/Paper';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import { NavLink, useParams } from 'react-router';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 export default function AppointmentDetailsPage() {
   const { id } = useParams();
@@ -20,7 +21,7 @@ export default function AppointmentDetailsPage() {
           to="/doctor/appointments"
           variant="text"
           color="primary"
-          startIcon={<span className="material-symbols-outlined">arrow_forward</span>}
+          startIcon={<ArrowForwardIcon />}
         >
           العودة للمواعيد
         </Button>

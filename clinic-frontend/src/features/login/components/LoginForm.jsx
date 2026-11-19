@@ -14,6 +14,12 @@ import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import AlternateEmailIcon from '@mui/icons-material/AlternateEmail';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { ROLE_CONFIG } from '../../../constants/roles';
 
 // Zod validation schema
@@ -55,9 +61,7 @@ export default function LoginForm({
   if (isSuccess) {
     buttonContent = (
       <>
-        <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
-          check_circle
-        </span>
+        <CheckCircleIcon sx={{ fontSize: 20 }} />
         <span>تم تسجيل الدخول بنجاح! جاري التوجيه...</span>
       </>
     );
@@ -72,9 +76,7 @@ export default function LoginForm({
     buttonContent = (
       <>
         <span>تسجيل الدخول إلى مساحة العمل الطبية</span>
-        <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
-          arrow_back
-        </span>
+        <ArrowBackIcon sx={{ fontSize: 20 }} />
       </>
     );
   }
@@ -110,12 +112,7 @@ export default function LoginForm({
             input: {
               startAdornment: (
                 <InputAdornment position="start">
-                  <span
-                    className="material-symbols-outlined"
-                    style={{ fontSize: 20, color: '#6d7a74' }}
-                  >
-                    alternate_email
-                  </span>
+                  <AlternateEmailIcon sx={{ fontSize: 20, color: '#6d7a74' }} />
                 </InputAdornment>
               ),
               sx: {
@@ -173,12 +170,7 @@ export default function LoginForm({
             input: {
               startAdornment: (
                 <InputAdornment position="start">
-                  <span
-                    className="material-symbols-outlined"
-                    style={{ fontSize: 20, color: '#6d7a74' }}
-                  >
-                    lock
-                  </span>
+                  <LockOutlinedIcon sx={{ fontSize: 20, color: '#6d7a74' }} />
                 </InputAdornment>
               ),
               endAdornment: (
@@ -189,12 +181,11 @@ export default function LoginForm({
                     aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
                     size="small"
                   >
-                    <span
-                      className="material-symbols-outlined"
-                      style={{ fontSize: 20, color: '#6d7a74' }}
-                    >
-                      {showPassword ? 'visibility_off' : 'visibility'}
-                    </span>
+                    {showPassword ? (
+                      <VisibilityOffIcon sx={{ fontSize: 20, color: '#6d7a74' }} />
+                    ) : (
+                      <VisibilityIcon sx={{ fontSize: 20, color: '#6d7a74' }} />
+                    )}
                   </IconButton>
                 </InputAdornment>
               ),

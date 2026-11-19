@@ -10,6 +10,10 @@ import IconButton from '@mui/material/IconButton';
 import Badge from '@mui/material/Badge';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import MenuIcon from '@mui/icons-material/Menu';
+import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
+import NotificationsIcon from '@mui/icons-material/Notifications';
+import LogoutIcon from '@mui/icons-material/Logout';
 import { getUser } from '../../utils/storage';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -50,16 +54,11 @@ export default function Header({ onToggleMobileSidebar }) {
           size="small"
           aria-label="القائمة الجانبية"
         >
-          <span className="material-symbols-outlined">menu</span>
+          <MenuIcon />
         </IconButton>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <span
-            className="material-symbols-outlined"
-            style={{ color: '#006952', fontSize: 24 }}
-          >
-            health_and_safety
-          </span>
+          <HealthAndSafetyIcon sx={{ color: '#006952', fontSize: 24 }} />
           <Typography
             variant="h6"
             sx={{
@@ -86,9 +85,7 @@ export default function Header({ onToggleMobileSidebar }) {
           }}
         >
           <Badge badgeContent={3} color="error" variant="dot">
-            <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
-              notifications
-            </span>
+            <NotificationsIcon sx={{ fontSize: 20 }} />
           </Badge>
         </IconButton>
 
@@ -145,9 +142,7 @@ export default function Header({ onToggleMobileSidebar }) {
             '&:hover': { bgcolor: 'rgba(186, 26, 26, 0.16)' },
           }}
         >
-          <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
-            logout
-          </span>
+          <LogoutIcon sx={{ fontSize: 20 }} />
         </IconButton>
       </Box>
     </Box>

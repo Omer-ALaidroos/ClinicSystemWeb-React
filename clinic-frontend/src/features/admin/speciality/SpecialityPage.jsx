@@ -18,6 +18,26 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
+import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import CloseIcon from '@mui/icons-material/Close';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import MonitorHeartIcon from '@mui/icons-material/MonitorHeart';
+import HealingIcon from '@mui/icons-material/Healing';
+import ChildCareIcon from '@mui/icons-material/ChildCare';
+import AccessibleIcon from '@mui/icons-material/Accessible';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import FaceIcon from '@mui/icons-material/Face';
+
+const SPECIALTY_ICONS = {
+  cardiology: MonitorHeartIcon,
+  gastrology: HealingIcon,
+  child_care: ChildCareIcon,
+  orthopedics: AccessibleIcon,
+  visibility: VisibilityIcon,
+  dermatology: FaceIcon,
+  medical_services: MedicalServicesIcon,
+};
 
 // Hardcoded specialties based on HTML/ASP.NET backend schema
 const INITIAL_SPECIALTIES = [
@@ -132,7 +152,7 @@ export default function SpecialityPage() {
           variant="contained"
           color="primary"
           onClick={handleOpenModal}
-          startIcon={<span className="material-symbols-outlined">add_circle</span>}
+          startIcon={<AddCircleIcon />}
           sx={{ fontWeight: 700, px: 2.5, py: 1 }}
         >
           إضافة تخصص طبي جديد
@@ -182,107 +202,106 @@ export default function SpecialityPage() {
 
       {/* Specialties Cards Grid */}
       <Grid container spacing={2.5}>
-        {specialties.map((specialty) => (
-          <Grid key={specialty.id} size={{ xs: 12, md: 6, lg: 4 }}>
-            <Paper
-              elevation={0}
-              sx={{
-                p: 3,
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                borderRadius: '16px',
-                bgcolor: '#ffffff',
-                border: '1px solid var(--border-subtle, #e4ebe9)',
-                boxShadow: '0 2px 12px rgba(0, 0, 0, 0.03)',
-                transition: 'transform 150ms ease, box-shadow 150ms ease',
-                '&:hover': {
-                  transform: 'translateY(-2px)',
-                  boxShadow: '0 6px 18px rgba(0, 105, 82, 0.08)',
-                },
-              }}
-            >
-              <Box>
-                {/* Header inside card */}
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
-                  <Box
-                    sx={{
-                      width: 48,
-                      height: 48,
-                      borderRadius: '12px',
-                      bgcolor: 'var(--surface-container-low, #e5f8f3)',
-                      color: 'primary.main',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <span className="material-symbols-outlined" style={{ fontSize: 26 }}>
-                      {specialty.icon || 'medical_services'}
-                    </span>
-                  </Box>
-
-                  <Chip
-                    label={specialty.isActive ? 'نشط بالعيادات' : 'معلّق مؤقتاً'}
-                    size="small"
-                    sx={{
-                      fontWeight: 700,
-                      fontSize: '0.75rem',
-                      bgcolor: specialty.isActive ? '#ddf5ee' : '#fef3e2',
-                      color: specialty.isActive ? '#006952' : '#f5a524',
-                    }}
-                  />
-                </Box>
-
-                {/* Title and Description */}
-                <Typography sx={{ fontWeight: 800, fontSize: '1.05rem', color: 'text.primary', mb: 1 }}>
-                  {specialty.name}
-                </Typography>
-
-                <Typography
-                  sx={{
-                    fontSize: '0.825rem',
-                    color: 'text.secondary',
-                    lineHeight: 1.6,
-                    mb: 2.5,
-                  }}
-                >
-                  {specialty.description}
-                </Typography>
-              </Box>
-
-              {/* Footer info inside card */}
-              <Box
+        {specialties.map((specialty) => {
+          const SpecIcon = SPECIALTY_ICONS[specialty.icon] || MedicalServicesIcon;
+          return (
+            <Grid key={specialty.id} size={{ xs: 12, md: 6, lg: 4 }}>
+              <Paper
+                elevation={0}
                 sx={{
-                  pt: 2,
-                  borderTop: '1px solid var(--border-subtle, #e4ebe9)',
+                  p: 3,
+                  height: '100%',
                   display: 'flex',
+                  flexDirection: 'column',
                   justifyContent: 'space-between',
-                  alignItems: 'center',
+                  borderRadius: '16px',
+                  bgcolor: '#ffffff',
+                  border: '1px solid var(--border-subtle, #e4ebe9)',
+                  boxShadow: '0 2px 12px rgba(0, 0, 0, 0.03)',
+                  transition: 'transform 150ms ease, box-shadow 150ms ease',
+                  '&:hover': {
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 6px 18px rgba(0, 105, 82, 0.08)',
+                  },
                 }}
               >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                  <span className="material-symbols-outlined" style={{ fontSize: 18, color: '#3e665c' }}>
-                    stethoscope
-                  </span>
-                  <Typography sx={{ fontSize: '0.8rem', fontWeight: 700, color: 'text.primary' }}>
-                    {specialty.doctorsCount} {specialty.doctorsCount === 1 ? 'طبيب مسجل' : 'أطباء مسجلين'}
+                <Box>
+                  {/* Header inside card */}
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: '12px',
+                        bgcolor: 'var(--surface-container-low, #e5f8f3)',
+                        color: 'primary.main',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <SpecIcon sx={{ fontSize: 26 }} />
+                    </Box>
+
+                    <Chip
+                      label={specialty.isActive ? 'نشط بالعيادات' : 'معلّق مؤقتاً'}
+                      size="small"
+                      sx={{
+                        fontWeight: 700,
+                        fontSize: '0.75rem',
+                        bgcolor: specialty.isActive ? '#ddf5ee' : '#fef3e2',
+                        color: specialty.isActive ? '#006952' : '#f5a524',
+                      }}
+                    />
+                  </Box>
+
+                  {/* Title and Description */}
+                  <Typography sx={{ fontWeight: 800, fontSize: '1.05rem', color: 'text.primary', mb: 1 }}>
+                    {specialty.name}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      fontSize: '0.825rem',
+                      color: 'text.secondary',
+                      lineHeight: 1.6,
+                      mb: 2.5,
+                    }}
+                  >
+                    {specialty.description}
                   </Typography>
                 </Box>
 
-                <Button
-                  size="small"
-                  variant="text"
-                  color="primary"
-                  sx={{ fontWeight: 700, fontSize: '0.785rem' }}
+                {/* Footer info inside card */}
+                <Box
+                  sx={{
+                    pt: 2,
+                    borderTop: '1px solid var(--border-subtle, #e4ebe9)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}
                 >
-                  تعديل
-                </Button>
-              </Box>
-            </Paper>
-          </Grid>
-        ))}
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                    <MedicalServicesIcon sx={{ fontSize: 18, color: '#3e665c' }} />
+                    <Typography sx={{ fontSize: '0.8rem', fontWeight: 700, color: 'text.primary' }}>
+                      {specialty.doctorsCount} {specialty.doctorsCount === 1 ? 'طبيب مسجل' : 'أطباء مسجلين'}
+                    </Typography>
+                  </Box>
+
+                  <Button
+                    size="small"
+                    variant="text"
+                    color="primary"
+                    sx={{ fontWeight: 700, fontSize: '0.785rem' }}
+                  >
+                    تعديل
+                  </Button>
+                </Box>
+              </Paper>
+            </Grid>
+          );
+        })}
       </Grid>
 
       {/* Add Specialty Dialog (Modal) */}
@@ -313,7 +332,7 @@ export default function SpecialityPage() {
                 justifyContent: 'center',
               }}
             >
-              <span className="material-symbols-outlined">medical_services</span>
+              <MedicalServicesIcon />
             </Box>
             <Box>
               <Typography sx={{ fontWeight: 800, fontSize: '1.05rem', color: 'text.primary' }}>
@@ -326,7 +345,7 @@ export default function SpecialityPage() {
           </Box>
 
           <IconButton onClick={handleCloseModal} size="small" aria-label="إغلاق">
-            <span className="material-symbols-outlined">close</span>
+            <CloseIcon />
           </IconButton>
         </DialogTitle>
 
@@ -370,7 +389,7 @@ export default function SpecialityPage() {
               type="submit"
               variant="contained"
               color="primary"
-              startIcon={<span className="material-symbols-outlined" style={{ fontSize: 18 }}>check_circle</span>}
+              startIcon={<CheckCircleIcon sx={{ fontSize: 18 }} />}
               sx={{ fontWeight: 700 }}
             >
               حفظ واعتماد التخصص

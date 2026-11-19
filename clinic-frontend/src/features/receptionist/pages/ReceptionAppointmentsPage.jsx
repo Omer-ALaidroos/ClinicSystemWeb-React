@@ -13,6 +13,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Chip from '@mui/material/Chip';
 import Button from '@mui/material/Button';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
 
 const receptionList = [
   { id: '101', patient: 'محمد عبدالله الشمري', clinic: 'عيادة القلب (د. سارة)', time: '09:00 ص', status: 'تم الدخول للطبيب' },
@@ -37,7 +38,7 @@ export default function ReceptionAppointmentsPage() {
         <Button
           variant="contained"
           color="primary"
-          startIcon={<span className="material-symbols-outlined">person_add</span>}
+          startIcon={<PersonAddIcon />}
           sx={{ fontWeight: 700 }}
         >
           حجز موعد فوري

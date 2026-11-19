@@ -5,6 +5,7 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Collapse from '@mui/material/Collapse';
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
 
 export default function ErrorBanner({ message, visible }) {
   return (
@@ -32,12 +33,9 @@ export default function ErrorBanner({ message, visible }) {
           },
         }}
       >
-        <span
-          className="material-symbols-outlined"
-          style={{ fontSize: 20, color: '#ba1a1a', flexShrink: 0 }}
-        >
-          error
-        </span>
+        <ErrorOutlineIcon
+          sx={{ fontSize: 20, color: '#ba1a1a', flexShrink: 0 }}
+        />
         <Typography sx={{ fontSize: '0.875rem', fontWeight: 500, color: 'inherit' }}>
           {message}
         </Typography>

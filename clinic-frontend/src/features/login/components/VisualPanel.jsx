@@ -5,23 +5,27 @@
 
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety';
+import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
+import SyncIcon from '@mui/icons-material/Sync';
+import GroupsIcon from '@mui/icons-material/Groups';
 
 const HERO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida/AEtjO1US-8OpixpRRRRYzCZ1JwQllVdtbtA6U_iqf9G6Ksx6Hd6PYFcFudknF-QFgOLMYPyDmDudxmkB0BfMD5Oe1gZ85KcNPmq4_Vrqjy1bkGGUQLxuujsLGAFW5Kzg2jrHSUFC9zNb-D1PV28Pvepf3l3lIwQEk8suA9BlpbEnhs7pac8_R3m2yGpwiPiCoNutQpFy749Uu5BtBpyOkwUFE6hBE7jPymdAj9XZxPycax_IeUxUHsjJZQkqLJ2m';
 
 const trustBadges = [
   {
-    icon: 'verified_user',
+    IconComponent: VerifiedUserIcon,
     title: 'متوافق مع HIPAA',
     sub: 'تشفير AES-256',
   },
   {
-    icon: 'sync_saved_locally',
+    IconComponent: SyncIcon,
     title: 'معايير FHIR & HL7',
     sub: 'مزامنة فورية للسجلات',
   },
   {
-    icon: 'groups',
+    IconComponent: GroupsIcon,
     title: 'إدارة عيادات متعددة',
     sub: 'صلاحيات مخصصة حسب الأدوار',
   },
@@ -139,9 +143,7 @@ export default function VisualPanel() {
               mb: 2,
             }}
           >
-            <span className="material-symbols-outlined" style={{ fontSize: 18 }}>
-              health_and_safety
-            </span>
+            <HealthAndSafetyIcon sx={{ fontSize: 18 }} />
             <span>منصة العيادات </span>
           </Box>
 
@@ -172,30 +174,30 @@ export default function VisualPanel() {
 
           {/* Trust Badges Grid */}
           <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.5 }}>
-            {trustBadges.map((badge) => (
-              <Box
-                key={badge.icon}
-                sx={{
-                  p: 1.5,
-                  borderRadius: '12px',
-                  bgcolor: 'rgba(255,255,255,0.12)',
-                  backdropFilter: 'blur(8px)',
-                }}
-              >
-                <span
-                  className="material-symbols-outlined"
-                  style={{ color: '#81f8d3', fontSize: 24, marginBottom: 4, display: 'block' }}
+            {trustBadges.map((badge, idx) => {
+              const BadgeIcon = badge.IconComponent;
+              return (
+                <Box
+                  key={idx}
+                  sx={{
+                    p: 1.5,
+                    borderRadius: '12px',
+                    bgcolor: 'rgba(255,255,255,0.12)',
+                    backdropFilter: 'blur(8px)',
+                  }}
                 >
-                  {badge.icon}
-                </span>
-                <Typography sx={{ fontSize: '0.75rem', fontWeight: 700 }}>
-                  {badge.title}
-                </Typography>
-                <Typography sx={{ fontSize: '11px', color: 'rgba(245,255,249,0.7)', mt: 0.25 }}>
-                  {badge.sub}
-                </Typography>
-              </Box>
-            ))}
+                  <BadgeIcon
+                    sx={{ color: '#81f8d3', fontSize: 24, mb: 0.5, display: 'block' }}
+                  />
+                  <Typography sx={{ fontSize: '0.75rem', fontWeight: 700 }}>
+                    {badge.title}
+                  </Typography>
+                  <Typography sx={{ fontSize: '11px', color: 'rgba(245,255,249,0.7)', mt: 0.25 }}>
+                    {badge.sub}
+                  </Typography>
+                </Box>
+              );
+            })}
           </Box>
         </Box>
 

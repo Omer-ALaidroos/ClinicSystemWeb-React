@@ -14,6 +14,8 @@ import TableRow from '@mui/material/TableRow';
 import Chip from '@mui/material/Chip';
 import Button from '@mui/material/Button';
 import { NavLink } from 'react-router';
+import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import AddIcon from '@mui/icons-material/Add';
 
 const doctorsList = [
   { id: 1, name: 'د. سارة الكندري', specialty: 'أمراض القلب والشرايين', email: 'dr.sarah@hayatclinic.org', room: 'الجناح A1', status: 'نشط' },
@@ -41,7 +43,7 @@ export default function DoctorsPage() {
             to="/admin/speciality"
             variant="outlined"
             color="primary"
-            startIcon={<span className="material-symbols-outlined">medical_services</span>}
+            startIcon={<MedicalServicesIcon />}
             sx={{ fontWeight: 700 }}
           >
             التخصصات الطبية
@@ -49,7 +51,7 @@ export default function DoctorsPage() {
           <Button
             variant="contained"
             color="primary"
-            startIcon={<span className="material-symbols-outlined">add</span>}
+            startIcon={<AddIcon />}
             sx={{ fontWeight: 700 }}
           >
             إضافة طبيب جديد

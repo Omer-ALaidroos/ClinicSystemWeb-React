@@ -9,6 +9,18 @@
 import { NavLink } from 'react-router';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
+import LogoutIcon from '@mui/icons-material/Logout';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import SettingsIcon from '@mui/icons-material/Settings';
+import FolderSharedIcon from '@mui/icons-material/FolderShared';
+import MedicationIcon from '@mui/icons-material/Medication';
+import PersonIcon from '@mui/icons-material/Person';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
+import HourglassTopIcon from '@mui/icons-material/HourglassTop';
 import { getUserRole, getUser } from '../../utils/storage';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -18,31 +30,31 @@ const NAV_CONFIG = {
     badgeTitle: 'نظام EHR المتكامل',
     badgeDesc: 'فرع الرياض الرئيسي',
     links: [
-      { to: '/admin/dashboard', label: 'لوحة التحكم', icon: 'dashboard' },
-      { to: '/admin/doctors', label: 'الأطباء والعيادات', icon: 'stethoscope' },
-      { to: '/admin/speciality', label: 'التخصصات الطبية', icon: 'medical_services' },
-      { to: '/admin/appointments', label: 'المواعيد والحجوزات', icon: 'calendar_month' },
-      { to: '/admin/reports', label: 'السجلات والتقارير', icon: 'clinical_notes' },
-      { to: '/admin/settings', label: 'الإعدادات', icon: 'settings' },
+      { to: '/admin/dashboard', label: 'لوحة التحكم', icon: DashboardIcon },
+      { to: '/admin/doctors', label: 'الأطباء والعيادات', icon: MedicalServicesIcon },
+      { to: '/admin/speciality', label: 'التخصصات الطبية', icon: LocalHospitalIcon },
+      { to: '/admin/appointments', label: 'المواعيد والحجوزات', icon: CalendarMonthIcon },
+      { to: '/admin/reports', label: 'السجلات والتقارير', icon: AssignmentIcon },
+      { to: '/admin/settings', label: 'الإعدادات', icon: SettingsIcon },
     ],
   },
   doctor: {
     badgeTitle: 'العيادة A1 (متصل)',
     badgeDesc: 'الجناح الشرقي · عيادات القلب',
     links: [
-      { to: '/doctor/appointments', label: 'مواعيدي اليومية', icon: 'calendar_month' },
-      { to: '/doctor/patients', label: 'ملفات المرضى', icon: 'folder_shared' },
-      { to: '/doctor/prescriptions', label: 'الوصفات والتقارير', icon: 'prescriptions' },
-      { to: '/doctor/profile', label: 'الملف الشخصي', icon: 'person' },
+      { to: '/doctor/appointments', label: 'مواعيدي اليومية', icon: CalendarMonthIcon },
+      { to: '/doctor/patients', label: 'ملفات المرضى', icon: FolderSharedIcon },
+      { to: '/doctor/prescriptions', label: 'الوصفات والتقارير', icon: MedicationIcon },
+      { to: '/doctor/profile', label: 'الملف الشخصي', icon: PersonIcon },
     ],
   },
   receptionist: {
     badgeTitle: 'مكتب الاستقبال الرئيسي (A)',
     badgeDesc: 'بوابة تسجيل ومواعيد المرضى',
     links: [
-      { to: '/receptionist/appointments', label: 'إدارة المواعيد والاستقبال', icon: 'calendar_month' },
-      { to: '/receptionist/register', label: 'تسجيل مريض جديد', icon: 'person_add' },
-      { to: '/receptionist/queue', label: 'شاشة الانتظار السريري', icon: 'hourglass_top' },
+      { to: '/receptionist/appointments', label: 'إدارة المواعيد والاستقبال', icon: CalendarMonthIcon },
+      { to: '/receptionist/register', label: 'تسجيل مريض جديد', icon: PersonAddIcon },
+      { to: '/receptionist/queue', label: 'شاشة الانتظار السريري', icon: HourglassTopIcon },
     ],
   },
 };
@@ -117,9 +129,7 @@ export default function Sidebar({ isOpen, onCloseMobile }) {
                 boxShadow: '0 2px 8px rgba(0, 105, 82, 0.25)',
               }}
             >
-              <span className="material-symbols-outlined" style={{ fontSize: 24 }}>
-                local_hospital
-              </span>
+              <LocalHospitalIcon sx={{ fontSize: 24 }} />
             </Box>
             <Box>
               <Typography sx={{ fontWeight: 800, fontSize: '0.95rem', color: 'text.primary', lineHeight: 1.2 }}>
@@ -170,31 +180,32 @@ export default function Sidebar({ isOpen, onCloseMobile }) {
 
           {/* Nav Links */}
           <Box component="nav" sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
-            {roleConfig.links.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                onClick={onCloseMobile}
-                style={({ isActive }) => ({
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  fontSize: '0.875rem',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  color: isActive ? '#006952' : '#3d4944',
-                  backgroundColor: isActive ? '#ddf5ee' : 'transparent',
-                  transition: 'all 150ms ease',
-                })}
-              >
-                <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
-                  {link.icon}
-                </span>
-                <span>{link.label}</span>
-              </NavLink>
-            ))}
+            {roleConfig.links.map((link) => {
+              const LinkIcon = link.icon;
+              return (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  onClick={onCloseMobile}
+                  style={({ isActive }) => ({
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    padding: '10px 14px',
+                    borderRadius: '10px',
+                    fontSize: '0.875rem',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                    color: isActive ? '#006952' : '#3d4944',
+                    backgroundColor: isActive ? '#ddf5ee' : 'transparent',
+                    transition: 'all 150ms ease',
+                  })}
+                >
+                  <LinkIcon sx={{ fontSize: 20 }} />
+                  <span>{link.label}</span>
+                </NavLink>
+              );
+            })}
           </Box>
         </Box>
 
@@ -259,9 +270,7 @@ export default function Sidebar({ isOpen, onCloseMobile }) {
                 '&:hover': { bgcolor: 'rgba(186, 26, 26, 0.1)' },
               }}
             >
-              <span className="material-symbols-outlined" style={{ fontSize: 20 }}>
-                logout
-              </span>
+              <LogoutIcon sx={{ fontSize: 20 }} />
             </Box>
           </Box>
         </Box>

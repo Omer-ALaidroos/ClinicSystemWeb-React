@@ -5,7 +5,16 @@
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
-import { ROLE_CONFIG } from '../../../constants/roles';
+import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import DeskIcon from '@mui/icons-material/Desk';
+import { ROLES, ROLE_CONFIG } from '../../../constants/roles';
+
+const ROLE_ICONS = {
+  [ROLES.DOCTOR]: MedicalServicesIcon,
+  [ROLES.ADMIN]: AdminPanelSettingsIcon,
+  [ROLES.RECEPTIONIST]: DeskIcon,
+};
 
 export default function RoleTabs({ selectedRole, onRoleChange }) {
   return (
@@ -33,6 +42,7 @@ export default function RoleTabs({ selectedRole, onRoleChange }) {
       >
         {ROLE_CONFIG.map((role) => {
           const isActive = selectedRole === role.key;
+          const RoleIcon = ROLE_ICONS[role.key] || AdminPanelSettingsIcon;
           return (
             <ButtonBase
               key={role.key}
@@ -56,12 +66,7 @@ export default function RoleTabs({ selectedRole, onRoleChange }) {
                 },
               }}
             >
-              <span
-                className="material-symbols-outlined"
-                style={{ fontSize: 18 }}
-              >
-                {role.materialIcon}
-              </span>
+              <RoleIcon sx={{ fontSize: 18 }} />
               <span>{role.label}</span>
             </ButtonBase>
           );

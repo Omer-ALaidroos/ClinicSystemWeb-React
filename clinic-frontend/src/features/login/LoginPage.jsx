@@ -7,6 +7,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import ContactSupportIcon from '@mui/icons-material/ContactSupport';
 import VisualPanel from './components/VisualPanel';
 import RoleTabs from './components/RoleTabs';
 import ErrorBanner from './components/ErrorBanner';
@@ -134,12 +135,7 @@ export default function LoginPage() {
             }}
           >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-              <span
-                className="material-symbols-outlined"
-                style={{ color: '#006952', fontSize: 16 }}
-              >
-                contact_support
-              </span>
+              <ContactSupportIcon sx={{ color: '#006952', fontSize: 16 }} />
               <span>تحتاج مساعدة؟ تواصل مع الدعم الفني</span>
             </Box>
             <Typography
