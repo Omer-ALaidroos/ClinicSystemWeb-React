@@ -1,11 +1,16 @@
 /**
- * Authentication API Service
- * Dedicated service for auth endpoints.
- * Ported from the vanilla JS authApi.js.
+ * Auth API Service — Login Feature
+ * Handles all authentication HTTP calls.
+ * Uses the shared axiosClient (JWT interceptor, error normalization).
  */
 
-import axiosClient from './axiosClient';
-import { AUTH_ENDPOINTS } from '../../constants/api';
+import axiosClient from '../../../lib/api/axiosClient';
+
+const AUTH_ENDPOINTS = {
+  LOGIN: '/api/Authentication/login',
+  LOGOUT: '/api/Authentication/logout',
+  REFRESH_TOKEN: '/api/Authentication/refresh-token',
+};
 
 /**
  * Logs in a user with email and password credentials.
