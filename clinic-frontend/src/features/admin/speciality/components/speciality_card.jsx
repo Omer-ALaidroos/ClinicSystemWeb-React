@@ -6,7 +6,7 @@ import Chip from '@mui/material/Chip';
 import Button from '@mui/material/Button';
 import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
 
-export function SpecialityCard({ speciality, Icon = MedicalServicesIcon }) {
+export function SpecialityCard({ speciality, Icon = MedicalServicesIcon, onEdit }) {
     const doctorCount = speciality.totalDoctors ?? speciality.doctorsCount ?? 0;
 
     return <Grid size={{ xs: 12, md: 6, lg: 4 }}>
@@ -72,7 +72,7 @@ export function SpecialityCard({ speciality, Icon = MedicalServicesIcon }) {
                       mb: 2.5,
                     }}
                   >
-                    {speciality.description}
+                    {speciality.description || 'لا يوجد وصف تفصيلي مسجل.'}
                   </Typography>
                 </Box>
 
@@ -97,6 +97,7 @@ export function SpecialityCard({ speciality, Icon = MedicalServicesIcon }) {
                     size="small"
                     variant="text"
                     color="primary"
+                    onClick={() => onEdit?.(speciality)}
                     sx={{ fontWeight: 700, fontSize: '0.785rem' }}
                   >
                     تعديل

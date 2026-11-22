@@ -2,7 +2,7 @@
  * SpecialityPage Component
  * Admin Medical Specialties Management
  * Fetches specialties from the API via useSpecialties hook (React Query).
- * Handles loading skeletons, error state, and empty state.
+ * Handles loading skeletons, error state, empty state, and add/edit dialogs with feedback.
  */
 
 import { useState } from 'react';
@@ -12,12 +12,14 @@ import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Skeleton from '@mui/material/Skeleton';
 import Alert from '@mui/material/Alert';
+import Snackbar from '@mui/material/Snackbar';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
 
 import { SpecialityCard } from './components/speciality_card';
 import { QuickSummaryStrip } from './components/quick_sammary_strip';
 import { AddSpecialtyDialog } from './components/add_specialty_dialog';
+import { EditSpecialtyDialog } from './components/edit_specialty_dialog';
 import { useSpecialties } from './hooks/useSpecialties';
 
 // ---------------------------------------------------------------------------
@@ -54,7 +56,9 @@ function SpecialityCardSkeleton() {
 // Page Component
 // ---------------------------------------------------------------------------
 export default function SpecialityPage() {
-  const [openModal, setOpenModal] = useState(false);
+  const [openAddModal, setOpenAddModal] = useState(false);
+  const [editingSpecialty, setEditingSpecialty] = useState(null);
+  const [snackbar, setSnackbar] = useState({ open: false, message: '' });
 
   const { data, isLoading, isError, error, refetch } = useSpecialties();
 
@@ -63,6 +67,20 @@ export default function SpecialityPage() {
   const totalSpecialties  = data?.totalSpecialties  ?? 0;
   const activeSpecialties = data?.activeSpecialties ?? 0;
   const totalDoctors      = data?.totalDoctors      ?? 0;
+
+  const handleSpecialtyCreated = (specialtyName) => {
+    setSnackbar({
+      open: true,
+      message: `تمت إضافة التخصص "${specialtyName}" بنجاح!`,
+    });
+  };
+
+  const handleSpecialtyUpdated = (specialtyName) => {
+    setSnackbar({
+      open: true,
+      message: `تم تعديل بيانات التخصص "${specialtyName}" بنجاح!`,
+    });
+  };
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3.5 }}>
@@ -89,7 +107,7 @@ export default function SpecialityPage() {
         <Button
           variant="contained"
           color="primary"
-          onClick={() => setOpenModal(true)}
+          onClick={() => setOpenAddModal(true)}
           startIcon={<AddCircleIcon />}
           sx={{
             fontWeight: 700,
@@ -141,6 +159,7 @@ export default function SpecialityPage() {
             key={specialty.id}
             speciality={specialty}
             Icon={MedicalServicesIcon}
+            onEdit={(spec) => setEditingSpecialty(spec)}
           />
         ))}
 
@@ -163,9 +182,35 @@ export default function SpecialityPage() {
 
       {/* ── Add Specialty Dialog ─────────────────────────────────────────── */}
       <AddSpecialtyDialog
-        open={openModal}
-        onClose={() => setOpenModal(false)}
+        open={openAddModal}
+        onClose={() => setOpenAddModal(false)}
+        onSuccess={handleSpecialtyCreated}
       />
+
+      {/* ── Edit Specialty Dialog ────────────────────────────────────────── */}
+      <EditSpecialtyDialog
+        open={Boolean(editingSpecialty)}
+        specialty={editingSpecialty}
+        onClose={() => setEditingSpecialty(null)}
+        onSuccess={handleSpecialtyUpdated}
+      />
+
+      {/* ── Success Feedback Snackbar ───────────────────────────────────── */}
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={() => setSnackbar((prev) => ({ ...prev, open: false }))}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert
+          onClose={() => setSnackbar((prev) => ({ ...prev, open: false }))}
+          severity="success"
+          variant="filled"
+          sx={{ width: '100%', fontWeight: 700 }}
+        >
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
 
     </Box>
   );
