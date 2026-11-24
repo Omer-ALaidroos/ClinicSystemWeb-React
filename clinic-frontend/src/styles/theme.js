@@ -130,6 +130,22 @@ const clinicTheme = createTheme({
         },
       },
     },
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          textAlign: 'right',
+        },
+        alignLeft: {
+          textAlign: 'left',
+        },
+        alignCenter: {
+          textAlign: 'center',
+        },
+        alignRight: {
+          textAlign: 'right',
+        },
+      },
+    },
   },
 });
 

@@ -10,7 +10,7 @@ import DashboardLayout from '../layouts/DashboardLayout';
 
 // Admin Pages
 import AdminDashboardPage from '../features/admin/pages/DashboardPage';
-import DoctorsPage from '../features/admin/pages/DoctorsPage';
+import DoctorsPage from '../features/admin/doctors/DoctorsPage';
 import SpecialityPage from '../features/admin/speciality/SpecialityPage';
 
 // Doctor Pages
