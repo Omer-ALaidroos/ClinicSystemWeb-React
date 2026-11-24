@@ -12,6 +12,7 @@ import DashboardLayout from '../layouts/DashboardLayout';
 import AdminDashboardPage from '../features/admin/pages/DashboardPage';
 import DoctorsPage from '../features/admin/doctors/DoctorsPage';
 import SpecialityPage from '../features/admin/speciality/SpecialityPage';
+import ReceptionistsPage from '../features/admin/receptionists/ReceptionistsPage';
 
 // Doctor Pages
 import DoctorAppointmentsPage from '../features/doctor/pages/DoctorAppointmentsPage';
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/admin/doctors" element={<DoctorsPage />} />
           <Route path="/admin/speciality" element={<SpecialityPage />} />
           <Route path="/admin/specialties" element={<SpecialityPage />} />
+          <Route path="/admin/receptionists" element={<ReceptionistsPage />} />
 
           {/* Doctor Section */}
           <Route path="/doctor/appointments" element={<DoctorAppointmentsPage />} />

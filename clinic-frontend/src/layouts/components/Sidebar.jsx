@@ -21,6 +21,7 @@ import MedicationIcon from '@mui/icons-material/Medication';
 import PersonIcon from '@mui/icons-material/Person';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import HourglassTopIcon from '@mui/icons-material/HourglassTop';
+import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import { getUserRole, getUser } from '../../utils/storage';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -33,6 +34,7 @@ const NAV_CONFIG = {
       { to: '/admin/dashboard', label: 'لوحة التحكم', icon: DashboardIcon },
       { to: '/admin/doctors', label: 'الأطباء والعيادات', icon: MedicalServicesIcon },
       { to: '/admin/speciality', label: 'التخصصات الطبية', icon: LocalHospitalIcon },
+      { to: '/admin/receptionists', label: 'موظفو الاستقبال', icon: SupportAgentIcon },
       { to: '/admin/appointments', label: 'المواعيد والحجوزات', icon: CalendarMonthIcon },
       { to: '/admin/reports', label: 'السجلات والتقارير', icon: AssignmentIcon },
       { to: '/admin/settings', label: 'الإعدادات', icon: SettingsIcon },
