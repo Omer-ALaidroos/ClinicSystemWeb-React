@@ -42,6 +42,7 @@ export default function App() {
           <Route path="/admin/speciality" element={<SpecialityPage />} />
           <Route path="/admin/specialties" element={<SpecialityPage />} />
           <Route path="/admin/receptionists" element={<ReceptionistsPage />} />
+          <Route path="/admin/appointments" element={<ReceptionAppointmentsPage />} />
 
           {/* Doctor Section */}
           <Route path="/doctor/appointments" element={<DoctorAppointmentsPage />} />
