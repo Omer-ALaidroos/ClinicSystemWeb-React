@@ -48,7 +48,7 @@ const clinicTheme = createTheme({
   },
   typography: {
     fontFamily:
-      "'Tajawal', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     h1: { fontWeight: 700, fontSize: '2rem' },
     h2: { fontWeight: 700, fontSize: '1.5rem' },
     h3: { fontWeight: 700, fontSize: '1.25rem' },

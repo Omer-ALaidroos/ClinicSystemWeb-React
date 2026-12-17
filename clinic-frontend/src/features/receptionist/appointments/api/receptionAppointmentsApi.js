@@ -28,9 +28,7 @@ const ENDPOINTS = {
   GET_APPOINTMENTS: '/api/appointments/GetAppointment',
   GET_APPOINTMENT_DETAILS: (id) => `/api/appointments/GetAppointmentDetails/${encodeURIComponent(id)}`,
   GET_APPOINTMENT_BY_ID: (id) => `/api/appointments/GetAppointmentById/${encodeURIComponent(id)}`,
-  CONFIRM_APPOINTMENT: (id) => `/api/appointments/${encodeURIComponent(id)}/confirm`,
   CANCEL_APPOINTMENT: (id) => `/api/appointments/${encodeURIComponent(id)}/cancel`,
-  MARK_NO_SHOW: (id) => `/api/appointments/${encodeURIComponent(id)}/no-show`,
 
   // Specialties
   SPECIALTIES_ACTIVE: '/api/Specialties/active',
@@ -226,14 +224,7 @@ export async function getAppointmentDetails(appointmentId) {
   }
 }
 
-/**
- * Confirm appointment / mark patient arrival at reception
- */
-export async function confirmAppointment(appointmentId) {
-  if (!appointmentId) throw new Error('معرف الموعد مطلوب.');
-  const response = await axiosClient.post(ENDPOINTS.CONFIRM_APPOINTMENT(appointmentId));
-  return response.data;
-}
+
 
 /**
  * Cancel appointment
@@ -245,15 +236,6 @@ export async function cancelAppointment(appointmentId, note = '') {
     null,
     { params: { note: note || undefined } }
   );
-  return response.data;
-}
-
-/**
- * Mark appointment as no-show
- */
-export async function markAppointmentAsNoShow(appointmentId) {
-  if (!appointmentId) throw new Error('معرف الموعد مطلوب.');
-  const response = await axiosClient.post(ENDPOINTS.MARK_NO_SHOW(appointmentId));
   return response.data;
 }
 

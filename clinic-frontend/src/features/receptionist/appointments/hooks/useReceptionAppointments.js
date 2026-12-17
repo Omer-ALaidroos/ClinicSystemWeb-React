@@ -7,9 +7,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   getReceptionAppointments,
   getAppointmentDetails,
-  confirmAppointment,
   cancelAppointment,
-  markAppointmentAsNoShow,
   getActiveSpecialties,
   getDoctors,
   createInvoice,
@@ -89,20 +87,6 @@ export function useAppointmentInvoice(appointmentId) {
 }
 
 /**
- * Mutation: Confirm appointment / Check-in
- */
-export function useConfirmAppointment() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (appointmentId) => confirmAppointment(appointmentId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: RECEPTION_APPOINTMENTS_QUERY_KEY });
-    },
-  });
-}
-
-/**
  * Mutation: Cancel appointment
  */
 export function useCancelAppointment() {
@@ -110,20 +94,6 @@ export function useCancelAppointment() {
 
   return useMutation({
     mutationFn: ({ appointmentId, note }) => cancelAppointment(appointmentId, note),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: RECEPTION_APPOINTMENTS_QUERY_KEY });
-    },
-  });
-}
-
-/**
- * Mutation: Mark appointment as No-Show
- */
-export function useMarkNoShow() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (appointmentId) => markAppointmentAsNoShow(appointmentId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: RECEPTION_APPOINTMENTS_QUERY_KEY });
     },

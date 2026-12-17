@@ -20,9 +20,7 @@ import PaymentsIcon from '@mui/icons-material/Payments';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
-import HowToRegIcon from '@mui/icons-material/HowToReg';
 import CancelIcon from '@mui/icons-material/Cancel';
-import PersonOffIcon from '@mui/icons-material/PersonOff';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 
 export function AppointmentCard({
@@ -30,9 +28,7 @@ export function AppointmentCard({
   onPay,
   onViewReceipt,
   onViewDetails,
-  onConfirmArrival,
   onCancel,
-  onMarkNoShow,
 }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const openMenu = Boolean(anchorEl);
@@ -47,6 +43,7 @@ export function AppointmentCard({
   };
 
   const isPaid = appointment.isPaid;
+  const isConfirmed = appointment.isPaid;
   const isCompleted = appointment.isCompleted;
   const isCancelled = appointment.isCancelled;
   const isNoShow = appointment.isNoShow;
@@ -290,35 +287,9 @@ export function AppointmentCard({
             <ListItemText primary="تفاصيل الموعد" />
           </MenuItem>
 
-          {!isCompleted && !isCancelled && (
-            <MenuItem
-              onClick={() => {
-                handleCloseMenu();
-                onConfirmArrival(appointment);
-              }}
-            >
-              <ListItemIcon>
-                <HowToRegIcon fontSize="small" color="primary" />
-              </ListItemIcon>
-              <ListItemText primary="تسجيل وصول (تأكيد)" />
-            </MenuItem>
-          )}
+          
 
-          {!isCompleted && !isCancelled && (
-            <MenuItem
-              onClick={() => {
-                handleCloseMenu();
-                onMarkNoShow(appointment);
-              }}
-            >
-              <ListItemIcon>
-                <PersonOffIcon fontSize="small" sx={{ color: '#f59e0b' }} />
-              </ListItemIcon>
-              <ListItemText primary="تسجيل عدم حضور" />
-            </MenuItem>
-          )}
-
-          {!isCompleted && !isCancelled && (
+          {!isCompleted && !isCancelled &&!isConfirmed&& (
             <MenuItem
               onClick={() => {
                 handleCloseMenu();

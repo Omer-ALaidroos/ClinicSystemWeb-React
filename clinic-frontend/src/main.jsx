@@ -9,6 +9,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ThemeProvider from './app/providers/ThemeProvider';
 import { AuthProvider } from './context/AuthContext';
 import App from './app/App';
+import './styles/fonts.css';
 import './styles/variables.css';
 import './index.css';
 

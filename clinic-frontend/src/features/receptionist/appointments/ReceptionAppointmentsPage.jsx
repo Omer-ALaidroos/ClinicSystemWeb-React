@@ -28,9 +28,7 @@ import {
   useReceptionAppointments,
   useActiveSpecialties,
   useDoctorsList,
-  useConfirmAppointment,
   useCancelAppointment,
-  useMarkNoShow,
   useCollectPayment,
 } from './hooks/useReceptionAppointments';
 
@@ -88,9 +86,7 @@ export default function ReceptionAppointmentsPage() {
 
   // --- Mutations ---
   const { mutateAsync: collectPaymentMutation, isPending: isPaying } = useCollectPayment();
-  const { mutateAsync: confirmArrivalMutation } = useConfirmAppointment();
   const { mutateAsync: cancelAppointmentMutation } = useCancelAppointment();
-  const { mutateAsync: markNoShowMutation } = useMarkNoShow();
 
   // --- Filtered and tabbed data ---
   const filteredAppointments = useMemo(() => {
@@ -137,16 +133,7 @@ export default function ReceptionAppointmentsPage() {
     setSearchQuery('');
   };
 
-  const handleConfirmArrival = async (apt) => {
-    try {
-      if (apt.hasRealId) {
-        await confirmArrivalMutation(apt.rawId);
-      }
-      showSnackbar(`تم تأكيد حضور المريض "${apt.patientName}" بنجاح.`);
-    } catch (err) {
-      showSnackbar(err.message || 'تعذر تأكيد الحضور.', 'error');
-    }
-  };
+ 
 
   const handleCancelAppointment = async (apt) => {
     const reason = window.prompt(`تأكيد إلغاء موعد المريض "${apt.patientName}". يرجى كتابة سبب الإلغاء (اختياري):`);
@@ -158,19 +145,6 @@ export default function ReceptionAppointmentsPage() {
         showSnackbar(`تم إلغاء موعد المريض "${apt.patientName}".`, 'info');
       } catch (err) {
         showSnackbar(err.message || 'تعذر إلغاء الموعد.', 'error');
-      }
-    }
-  };
-
-  const handleMarkNoShow = async (apt) => {
-    if (window.confirm(`هل أنت متأكد من تسجيل عدم حضور المريض "${apt.patientName}"؟`)) {
-      try {
-        if (apt.hasRealId) {
-          await markNoShowMutation(apt.rawId);
-        }
-        showSnackbar(`تم تسجيل عدم حضور المريض "${apt.patientName}".`, 'warning');
-      } catch (err) {
-        showSnackbar(err.message || 'تعذر تسجيل عدم الحضور.', 'error');
       }
     }
   };
@@ -378,9 +352,7 @@ export default function ReceptionAppointmentsPage() {
               onPay={setPayingAppointment}
               onViewReceipt={setReceiptAppointment}
               onViewDetails={setDetailsAppointment}
-              onConfirmArrival={handleConfirmArrival}
               onCancel={handleCancelAppointment}
-              onMarkNoShow={handleMarkNoShow}
             />
           ))}
         </Box>
