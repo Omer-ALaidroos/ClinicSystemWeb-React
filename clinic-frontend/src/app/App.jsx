@@ -16,7 +16,7 @@ import ReceptionistsPage from '../features/admin/receptionists/ReceptionistsPage
 
 // Doctor Pages
 import DoctorAppointmentsPage from '../features/doctor/appointments/DoctorAppointmentsPage';
-import AppointmentDetailsPage from '../features/doctor/pages/AppointmentDetailsPage';
+import AppointmentDetailsPage from '../features/doctor/appointmentdetailes/AppointmentDetailsPage';
 
 // Receptionist Pages
 import ReceptionAppointmentsPage from '../features/receptionist/pages/ReceptionAppointmentsPage';
