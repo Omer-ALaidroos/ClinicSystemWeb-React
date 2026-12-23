@@ -1,16 +1,49 @@
-# React + Vite
+# Clinic Management System (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, role-based web application for managing daily clinic operations, built with **React 19**, **Vite**, **Material UI (MUI)**, and **TanStack Query**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Authentication
+- Role-based login portal supporting **Admin**, **Doctor**, and **Receptionist** accounts.
 
-## React Compiler
+### Admin Portal
+- **Dashboard:** Overview of clinic operations.
+- **Doctors Management:** Create, view, and manage doctor profiles.
+- **Receptionists Management:** Create, view, and manage receptionist accounts.
+- **Specialities Management:** Manage medical specialities offered by the clinic.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Doctor Portal
+- **Appointments Queue:** View and manage scheduled appointments.
+- **Appointment Details & Consultations:**
+  - Review patient summary and medical history.
+  - Record medical notes and clinical details.
+  - Manage prescriptions and add medications.
+  - Complete patient visits.
 
-## Expanding the Oxlint configuration
+### Receptionist Portal
+- **Appointment Scheduling & Tracking:** Filter appointments, navigate by date, and view summary strips and appointment details.
+- **Billing & Payments:** Process payments and generate invoice receipts.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+
+- **Framework:** React 19 + Vite
+- **UI Library:** Material UI (`@mui/material`, `@mui/icons-material`, `@mui/x-data-grid`) & Emotion
+- **Data Fetching & State:** TanStack React Query (`@tanstack/react-query`) & Axios
+- **Tables:** TanStack Table (`@tanstack/react-table`)
+- **Forms & Validation:** React Hook Form + Zod (`@hookform/resolvers`)
+- **Routing:** React Router
+- **Linting:** Oxlint
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+### Available Scripts
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Build for production
+- `npm run preview` — Preview the production build
+- `npm run lint` — Run Oxlint
