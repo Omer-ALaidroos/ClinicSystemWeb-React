@@ -12,6 +12,7 @@ import Chip from '@mui/material/Chip';
 import PersonIcon from '@mui/icons-material/Person';
 import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import { NavLink } from 'react-router';
 
 export function DoctorAppointmentCard({ appointment, isNext, onSelect }) {
@@ -155,6 +156,21 @@ export function DoctorAppointmentCard({ appointment, isNext, onSelect }) {
             sx={{ fontWeight: 700, px: 2, py: 0.85 }}
           >
             بدء الكشف
+          </Button>
+        )}
+
+        {isCompleted && (
+          <Button
+            component={NavLink}
+            to={`/doctor/appointments/${encodeURIComponent(id)}`}
+            variant="outlined"
+            color="primary"
+            size="small"
+            startIcon={<VisibilityIcon />}
+            onClick={(e) => e.stopPropagation()}
+            sx={{ fontWeight: 700, px: 2, py: 0.85, gap: 1 }}
+          >
+            عرض التفاصيل
           </Button>
         )}
       </Box>

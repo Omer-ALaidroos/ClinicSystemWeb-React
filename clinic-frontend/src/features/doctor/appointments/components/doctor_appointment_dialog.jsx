@@ -21,6 +21,7 @@ import AssignmentIcon from '@mui/icons-material/Assignment';
 import PersonIcon from '@mui/icons-material/Person';
 import WcIcon from '@mui/icons-material/Wc';
 import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import DoneIcon from '@mui/icons-material/Done';
 import PersonOffIcon from '@mui/icons-material/PersonOff';
@@ -51,6 +52,7 @@ export function DoctorAppointmentDialog({
     statusMeta,
     isPendingScheduled,
     isScheduled,
+    isCompleted,
   } = appointment;
 
   const handleOpenVisit = () => {
@@ -177,15 +179,20 @@ export function DoctorAppointmentDialog({
           borderTop: '1px solid var(--border-subtle, #e4ebe9)',
         }}
       >
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: isScheduled ? '1fr 1fr' : '1fr' }, gap: 1 }}>
           <Button
             variant="contained"
             color="primary"
-            startIcon={<MedicalServicesIcon />}
+            startIcon={isScheduled ? <MedicalServicesIcon /> : <VisibilityIcon />}
             disabled={isSubmitting}
             onClick={handleOpenVisit}
+            sx={{ gap: 1 }}
           >
-            بدء الكشف الطبي
+            {isScheduled
+              ? 'بدء الكشف الطبي'
+              : isCompleted
+                ? 'عرض تفاصيل الكشف'
+                : 'عرض التفاصيل'}
           </Button>
 
           {isScheduled && (

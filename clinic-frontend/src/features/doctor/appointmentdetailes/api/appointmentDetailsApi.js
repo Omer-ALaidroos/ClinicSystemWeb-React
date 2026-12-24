@@ -88,6 +88,24 @@ export function normalizeAppointmentDetails(raw, fallbackAppointmentId = '') {
 
   const existingRecord = raw.medicalRecord || raw.MedicalRecord || apt.medicalRecord || null;
   const existingPrescription = raw.prescription || raw.Prescription || apt.prescription || null;
+  const rawPrescriptionItems = Array.isArray(existingPrescription)
+    ? existingPrescription
+    : existingPrescription?.items ||
+      existingPrescription?.Items ||
+      existingPrescription?.medications ||
+      existingPrescription?.Medications ||
+      [];
+  const normalizedPrescriptionItems = Array.isArray(rawPrescriptionItems)
+    ? rawPrescriptionItems.map((m) => ({
+        medicineName: m.medicineName || m.MedicineName || m.name || m.Name || 'دواء غير محدد',
+        dosage: m.dosage || m.Dosage || '',
+        frequency: m.frequency || m.Frequency || '',
+        duration: m.duration || m.Duration || '',
+        route: m.route || m.Route || '',
+        instructions: m.instructions || m.Instructions || '',
+        notes: m.notes || m.Notes || '',
+      }))
+    : [];
 
   return {
     appointment: {
@@ -123,7 +141,12 @@ export function normalizeAppointmentDetails(raw, fallbackAppointmentId = '') {
           treatment: existingRecord.treatment || existingRecord.Treatment || '',
         }
       : null,
-    prescription: existingPrescription,
+    prescription: existingPrescription
+      ? {
+          notes: existingPrescription.notes || existingPrescription.Notes || '',
+          items: normalizedPrescriptionItems,
+        }
+      : null,
   };
 }
 

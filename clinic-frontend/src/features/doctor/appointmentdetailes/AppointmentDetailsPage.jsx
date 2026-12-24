@@ -95,15 +95,15 @@ export default function AppointmentDetailsPage() {
   useEffect(() => {
     if (!id || !details) return;
 
-    if (details.medicalRecord) {
+    if (details.medicalRecord || details.prescription) {
       setMedicalRecord({
-        symptoms: details.medicalRecord.symptoms || '',
-        diagnosis: details.medicalRecord.diagnosis || '',
-        treatment: details.medicalRecord.treatment || '',
+        symptoms: details.medicalRecord?.symptoms || '',
+        diagnosis: details.medicalRecord?.diagnosis || '',
+        treatment: details.medicalRecord?.treatment || '',
       });
-      if (Array.isArray(details.prescription?.items)) {
-        setMedications(details.prescription.items);
-      }
+      setMedications(
+        Array.isArray(details.prescription?.items) ? details.prescription.items : []
+      );
       return;
     }
 
@@ -372,6 +372,15 @@ export default function AppointmentDetailsPage() {
           )}
         </Box>
       </Paper>
+
+      {/* Read-only banner for completed/closed appointments */}
+      {isReadOnly && (
+        <Alert severity="info" sx={{ borderRadius: '12px', fontWeight: 600 }}>
+          {appointment?.isCompleted
+            ? 'هذا الموعد مكتمل — يتم عرض السجل الطبي والوصفة الطبية في وضع القراءة فقط.'
+            : 'هذا الموعد مغلق — يتم عرض التفاصيل في وضع القراءة فقط.'}
+        </Alert>
+      )}
 
       {/* Patient Profile & Vitals Snapshot */}
       <PatientSummaryCard

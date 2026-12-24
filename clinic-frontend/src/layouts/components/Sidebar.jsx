@@ -41,12 +41,11 @@ const NAV_CONFIG = {
     ],
   },
   doctor: {
-    badgeTitle: 'العيادة A1 (متصل)',
+    badgeTitle: 'العيادة A1 ',
     badgeDesc: 'الجناح الشرقي · عيادات القلب',
     links: [
       { to: '/doctor/appointments', label: 'مواعيدي اليومية', icon: CalendarMonthIcon },
       { to: '/doctor/patients', label: 'ملفات المرضى', icon: FolderSharedIcon },
-      { to: '/doctor/prescriptions', label: 'الوصفات والتقارير', icon: MedicationIcon },
       { to: '/doctor/profile', label: 'الملف الشخصي', icon: PersonIcon },
     ],
   },
