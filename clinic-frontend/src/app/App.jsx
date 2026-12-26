@@ -18,6 +18,7 @@ import ReceptionistsPage from '../features/admin/receptionists/ReceptionistsPage
 import DoctorAppointmentsPage from '../features/doctor/appointments/DoctorAppointmentsPage';
 import AppointmentDetailsPage from '../features/doctor/appointmentdetailes/AppointmentDetailsPage';
 import DoctorPatientsPage from '../features/doctor/patients/DoctorPatientsPage';
+import DoctorProfilePage from '../features/doctor/profile/DoctorProfilePage';
 
 // Receptionist Pages
 import ReceptionAppointmentsPage from '../features/receptionist/pages/ReceptionAppointmentsPage';
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/doctor/appointments" element={<DoctorAppointmentsPage />} />
           <Route path="/doctor/appointments/:id" element={<AppointmentDetailsPage />} />
           <Route path="/doctor/patients" element={<DoctorPatientsPage />} />
+          <Route path="/doctor/profile" element={<DoctorProfilePage />} />
 
           {/* Receptionist Section */}
           <Route path="/receptionist/appointments" element={<ReceptionAppointmentsPage />} />

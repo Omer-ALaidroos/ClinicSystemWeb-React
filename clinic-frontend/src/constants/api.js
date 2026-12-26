@@ -9,4 +9,5 @@ export const AUTH_ENDPOINTS = {
   LOGIN: '/api/Authentication/login',
   LOGOUT: '/api/Authentication/logout',
   REFRESH_TOKEN: '/api/Authentication/refresh-token',
+  CHANGE_PASSWORD: '/api/Authentication/change-password',
 };
