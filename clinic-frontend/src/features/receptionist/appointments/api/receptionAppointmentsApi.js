@@ -29,6 +29,7 @@ const ENDPOINTS = {
   GET_APPOINTMENT_DETAILS: (id) => `/api/appointments/GetAppointmentDetails/${encodeURIComponent(id)}`,
   GET_APPOINTMENT_BY_ID: (id) => `/api/appointments/GetAppointmentById/${encodeURIComponent(id)}`,
   CANCEL_APPOINTMENT: (id) => `/api/appointments/${encodeURIComponent(id)}/cancel`,
+  BOOK_RECEPTION_APPOINTMENT: '/api/reception/appointments',
 
   // Specialties
   SPECIALTIES_ACTIVE: '/api/Specialties/active',
@@ -36,6 +37,7 @@ const ENDPOINTS = {
   // Doctors
   DOCTORS: '/api/doctors',
   DOCTORS_BY_SPECIALTY: (specialtyId) => `/api/doctors/speciality/${encodeURIComponent(specialtyId)}`,
+  DOCTOR_AVAILABLE_SLOTS: (doctorId) => `/api/doctors/${encodeURIComponent(doctorId)}/available-slots`,
 
   // Invoices & Payment
   CREATE_INVOICE: '/api/invoices/create',
@@ -299,4 +301,83 @@ export async function getInvoiceByAppointment(appointmentId) {
   } catch {
     return null;
   }
+}
+
+/**
+ * Formats Date object or ISO string to YYYY-MM-DD using local calendar fields.
+ */
+export function formatDateIso(date) {
+  if (!date) return '';
+  if (typeof date === 'string') return date.slice(0, 10);
+  if (date instanceof Date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+  return '';
+}
+
+/**
+ * Fetches available time slots for a doctor on a given date.
+ * Endpoint: GET /api/doctors/{doctorId}/available-slots?date=YYYY-MM-DD
+ * Note: Returns an array directly (not wrapped in ServiceResponse).
+ *
+ * @param {string} doctorId
+ * @param {Date|string} date
+ * @returns {Promise<Array<{ date: string, startTime: string, endTime: string, timeStartLabel: string, timeEndLabel: string }>>}
+ */
+export async function getDoctorAvailableSlots(doctorId, date) {
+  if (!doctorId) throw new Error('يرجى اختيار الطبيب.');
+  const dateStr = formatDateIso(date);
+  if (!dateStr) throw new Error('يرجى تحديد تاريخ الموعد.');
+
+  const response = await axiosClient.get(ENDPOINTS.DOCTOR_AVAILABLE_SLOTS(doctorId), {
+    params: { date: dateStr },
+  });
+
+  const rawList = Array.isArray(response.data)
+    ? response.data
+    : normalizeList(response);
+
+  return rawList.map((slot) => {
+    const startTime = slot.startTime || slot.StartTime || '';
+    const endTime = slot.endTime || slot.EndTime || '';
+    return {
+      date: slot.date || slot.Date || dateStr,
+      startTime,
+      endTime,
+      timeStartLabel: formatTimeSpan(startTime),
+      timeEndLabel: formatTimeSpan(endTime),
+    };
+  });
+}
+
+/**
+ * Books a Scheduled appointment from reception on behalf of a patient.
+ * Endpoint: POST /api/reception/appointments
+ *
+ * @param {{ patientId: string, doctorId: string, date: Date|string, startTime: string }} data
+ * @returns {Promise<object>}
+ */
+export async function bookReceptionAppointment({ patientId, doctorId, date, startTime }) {
+  if (!patientId) throw new Error('يرجى اختيار المريض.');
+  if (!doctorId) throw new Error('يرجى اختيار الطبيب.');
+  const dateStr = formatDateIso(date);
+  if (!dateStr) throw new Error('يرجى تحديد تاريخ الموعد.');
+  if (!startTime) throw new Error('يرجى اختيار وقت الموعد المتاح.');
+
+  const payload = {
+    patientId,
+    doctorId,
+    date: dateStr,
+    startTime,
+  };
+
+  const response = await axiosClient.post(ENDPOINTS.BOOK_RECEPTION_APPOINTMENT, payload);
+  const body = response.data;
+  if (body && body.success === false) {
+    throw new Error(body.message || 'تعذر حجز الموعد.');
+  }
+  return body;
 }

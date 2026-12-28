@@ -197,8 +197,8 @@ export default function Sidebar({ isOpen, onCloseMobile }) {
                     fontSize: '0.875rem',
                     fontWeight: 600,
                     textDecoration: 'none',
-                    color: isActive ? '#006952' : '#3d4944',
-                    backgroundColor: isActive ? '#ddf5ee' : 'transparent',
+                    color: isActive ? '#006952' : '#475569',
+                    backgroundColor: isActive ? '#ecfdf5' : 'transparent',
                     transition: 'all 150ms ease',
                   })}
                 >

@@ -3,7 +3,7 @@
  * React Query hooks for fetching appointments, handling mutations, and cache management.
  */
 
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueries, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   getReceptionAppointments,
   getAppointmentDetails,
@@ -12,12 +12,16 @@ import {
   getDoctors,
   createInvoice,
   getInvoiceByAppointment,
+  getDoctorAvailableSlots,
+  bookReceptionAppointment,
+  formatDateIso,
 } from '../api/receptionAppointmentsApi';
 
 export const RECEPTION_APPOINTMENTS_QUERY_KEY = ['reception-appointments'];
 export const SPECIALTIES_QUERY_KEY = ['active-specialties'];
 export const DOCTORS_QUERY_KEY = ['doctors-list'];
 export const INVOICE_QUERY_KEY = ['appointment-invoice'];
+export const AVAILABLE_SLOTS_QUERY_KEY = ['doctor-available-slots'];
 
 /**
  * Fetch Reception appointments with date, doctor, specialty, payment status and search filters
@@ -113,6 +117,85 @@ export function useCollectPayment() {
       if (variables?.appointmentId) {
         queryClient.invalidateQueries({ queryKey: [...INVOICE_QUERY_KEY, variables.appointmentId] });
       }
+    },
+  });
+}
+
+/**
+ * Fetch available time slots for a doctor on a given date
+ */
+export function useDoctorAvailableSlots(doctorId, date) {
+  const dateStr = formatDateIso(date);
+
+  return useQuery({
+    queryKey: [...AVAILABLE_SLOTS_QUERY_KEY, doctorId || '', dateStr],
+    queryFn: () => getDoctorAvailableSlots(doctorId, dateStr),
+    enabled: Boolean(doctorId && dateStr),
+    staleTime: 1000 * 15,
+  });
+}
+
+/**
+ * Fetch available time slots for a doctor across the next 7 days (starting today).
+ * Uses useQueries so all 7 days are fetched in parallel and cached per date.
+ */
+export function useDoctorNext7DaysSlots(doctorId) {
+  const days = [];
+  const base = new Date();
+  for (let i = 0; i < 7; i += 1) {
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+    const dateStr = formatDateIso(d);
+    const dayName = d.toLocaleDateString('ar-SA', { weekday: 'long' });
+    const dateLabel = d.toLocaleDateString('ar-SA', { day: 'numeric', month: 'short' });
+    days.push({
+      dateStr,
+      dayName,
+      dateLabel,
+      isToday: i === 0,
+    });
+  }
+
+  const results = useQueries({
+    queries: days.map((day) => ({
+      queryKey: [...AVAILABLE_SLOTS_QUERY_KEY, doctorId || '', day.dateStr],
+      queryFn: () => getDoctorAvailableSlots(doctorId, day.dateStr),
+      enabled: Boolean(doctorId),
+      staleTime: 1000 * 15,
+    })),
+  });
+
+  const dayItems = days.map((day, index) => {
+    const res = results[index];
+    const slots = Array.isArray(res?.data) ? res.data : [];
+    return {
+      ...day,
+      slots,
+      isLoading: Boolean(res?.isLoading),
+      isError: Boolean(res?.isError),
+      error: res?.error || null,
+      refetch: res?.refetch,
+    };
+  });
+
+  const isAnyLoading = Boolean(doctorId) && dayItems.some((d) => d.isLoading);
+
+  return {
+    days: dayItems,
+    isLoading: isAnyLoading,
+  };
+}
+
+/**
+ * Mutation: Book appointment from reception
+ */
+export function useBookReceptionAppointment() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (bookingData) => bookReceptionAppointment(bookingData),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: RECEPTION_APPOINTMENTS_QUERY_KEY });
+      queryClient.invalidateQueries({ queryKey: AVAILABLE_SLOTS_QUERY_KEY });
     },
   });
 }

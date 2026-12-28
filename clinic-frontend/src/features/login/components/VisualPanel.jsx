@@ -85,11 +85,11 @@ export default function VisualPanel() {
             }}
           >
             <Typography
-              sx={{ fontSize: '0.75rem', fontWeight: 700, color: '#3e665c', borderRight: '1px solid #bccac3', pr: 1.25 }}
+              sx={{ fontSize: '0.75rem', fontWeight: 700, color: '#475569', borderRight: '1px solid #cbd5e1', pr: 1.25 }}
             >
               بوابة الكادر الطبي
             </Typography>
-            <Typography sx={{ fontSize: '0.75rem', fontWeight: 800, color: '#0e1e1c' }}>
+            <Typography sx={{ fontSize: '0.75rem', fontWeight: 800, color: '#0f172a' }}>
               مستوصف حياة الطبي
             </Typography>
           </Box>

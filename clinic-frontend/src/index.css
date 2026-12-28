@@ -16,8 +16,8 @@ body {
     'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--background, #ebfdf9);
-  color: var(--on-surface, #0e1e1c);
+  background-color: var(--background, #f8fafc);
+  color: var(--on-surface, #0f172a);
 }
 
 #root {
@@ -49,6 +49,6 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--outline-variant, #bccac3);
+  background-color: var(--outline-variant, #cbd5e1);
   border-radius: 3px;
 }

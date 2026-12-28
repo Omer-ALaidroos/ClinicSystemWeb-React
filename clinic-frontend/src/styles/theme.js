@@ -10,14 +10,14 @@ const clinicTheme = createTheme({
   palette: {
     primary: {
       main: '#006952',
-      dark: '#004d3b',
+      dark: '#005240',
       light: '#0f9f7f',
       contrastText: '#ffffff',
     },
     secondary: {
-      main: '#3e665c',
-      light: '#c0ecdf',
-      dark: '#264e45',
+      main: '#475569',
+      light: '#f1f5f9',
+      dark: '#334155',
       contrastText: '#ffffff',
     },
     error: {
@@ -36,15 +36,15 @@ const clinicTheme = createTheme({
       main: '#16a36a',
     },
     background: {
-      default: '#ebfdf9',
+      default: '#f8fafc',
       paper: '#ffffff',
     },
     text: {
-      primary: '#0e1e1c',
-      secondary: '#3d4944',
-      disabled: '#8a9996',
+      primary: '#0f172a',
+      secondary: '#475569',
+      disabled: '#94a3b8',
     },
-    divider: '#e4ebe9',
+    divider: '#e2e8f0',
   },
   typography: {
     fontFamily:
@@ -69,7 +69,8 @@ const clinicTheme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         body: {
-          backgroundColor: '#ebfdf9',
+          backgroundColor: '#f8fafc',
+          color: '#0f172a',
           direction: 'rtl',
         },
       },
@@ -84,7 +85,7 @@ const clinicTheme = createTheme({
         },
         containedPrimary: {
           '&:hover': {
-            backgroundColor: '#004d3b',
+            backgroundColor: '#005240',
           },
         },
       },

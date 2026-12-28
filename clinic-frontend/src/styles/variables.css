@@ -7,9 +7,9 @@
   /* Brand & Healthcare Primary Palette */
   --primary: #006952;
   --primary-accent: #0f9f7f;
-  --primary-dark: #087a63;
+  --primary-dark: #005240;
   --primary-container: #008469;
-  --primary-container-light: #ddf5ee;
+  --primary-container-light: #ecfdf5;
   --on-primary: #ffffff;
   --on-primary-container: #f5fff9;
   --primary-fixed: #81f8d3;
@@ -19,9 +19,9 @@
 
   /* Secondary Healthcare Teal */
   --secondary: #3e665c;
-  --secondary-container: #c0ecdf;
+  --secondary-container: #e6f4f1;
   --on-secondary: #ffffff;
-  --on-secondary-container: #446c62;
+  --on-secondary-container: #006952;
 
   /* Tertiary Teal */
   --tertiary: #116858;
@@ -29,29 +29,29 @@
   --on-tertiary: #ffffff;
   --on-tertiary-container: #f4fffa;
 
-  /* Neutral Backgrounds & Clean Surfaces */
-  --background: #ebfdf9;
-  --surface: #ebfdf9;
-  --surface-bright: #ebfdf9;
-  --surface-dim: #cbdeda;
+  /* Neutral Backgrounds & Clean White Surfaces (Option 1: Layered White) */
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-bright: #ffffff;
+  --surface-dim: #e2e8f0;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #e5f8f3;
-  --surface-container: #dff2ee;
-  --surface-container-high: #daece8;
-  --surface-container-highest: #d4e6e2;
+  --surface-container-low: #f8fafc;
+  --surface-container: #f1f5f9;
+  --surface-container-high: #e2e8f0;
+  --surface-container-highest: #cbd5e1;
 
   /* Text & On-Surface Colors */
-  --on-background: #0e1e1c;
-  --on-surface: #0e1e1c;
-  --on-surface-variant: #3d4944;
-  --on-surface-muted: #8a9996;
-  --inverse-surface: #233331;
-  --inverse-on-surface: #e2f5f1;
+  --on-background: #0f172a;
+  --on-surface: #0f172a;
+  --on-surface-variant: #475569;
+  --on-surface-muted: #94a3b8;
+  --inverse-surface: #0f172a;
+  --inverse-on-surface: #f8fafc;
 
   /* Borders & Outlines */
-  --outline: #6d7a74;
-  --outline-variant: #bccac3;
-  --border-subtle: #e4ebe9;
+  --outline: #64748b;
+  --outline-variant: #cbd5e1;
+  --border-subtle: #e2e8f0;
 
   /* Healthcare Status Colors */
   --status-success: #16a36a;

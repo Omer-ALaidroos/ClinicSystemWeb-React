@@ -5,6 +5,7 @@
  */
 
 import { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
@@ -15,6 +16,7 @@ import Snackbar from '@mui/material/Snackbar';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import FilterAltOffIcon from '@mui/icons-material/FilterAltOff';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
+import PersonAddAlt1Icon from '@mui/icons-material/PersonAddAlt1';
 
 import { AppointmentsSummaryStrip } from './components/appointments_summary_strip';
 import { DateStepper } from './components/date_stepper';
@@ -33,6 +35,8 @@ import {
 } from './hooks/useReceptionAppointments';
 
 export default function ReceptionAppointmentsPage() {
+  const navigate = useNavigate();
+
   // --- State ---
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [selectedSpecialty, setSelectedSpecialty] = useState('all');
@@ -213,6 +217,16 @@ export default function ReceptionAppointmentsPage() {
             تسجيل وصول المرضى، التحقق من المواعيد، التحصيل المالي وإصدار سندات القبض
           </Typography>
         </Box>
+
+        <Button
+          variant="contained"
+          color="primary"
+          startIcon={<PersonAddAlt1Icon />}
+          onClick={() => navigate('/receptionist/register')}
+          sx={{ fontWeight: 700, borderRadius: '10px', px: 2.5 }}
+        >
+          تسجيل مريض وحجز موعد
+        </Button>
       </Box>
 
       {/* ── Summary Strip ────────────────────────────────────────────────── */}

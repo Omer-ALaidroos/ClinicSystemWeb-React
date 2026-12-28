@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-6, 24px);
-  background-color: var(--background, #ebfdf9);
+  background-color: var(--background, #f8fafc);
 }
 
 .login-wrapper {
@@ -19,8 +19,8 @@
   background-color: var(--surface-container-lowest, #ffffff);
   border-radius: var(--radius-2xl, 24px);
   overflow: hidden;
-  box-shadow: var(--shadow-2xl, 0 20px 40px -10px rgba(0, 0, 0, 0.15));
-  border: 1px solid var(--border-subtle, #e4ebe9);
+  box-shadow: var(--shadow-2xl, 0 20px 40px -10px rgba(15, 23, 42, 0.12));
+  border: 1px solid var(--border-subtle, #e2e8f0);
   display: grid;
   grid-template-columns: 1fr 1fr;
 }

@@ -77,7 +77,7 @@ export function AppointmentCard({
             width: { xs: 70, sm: 84 },
             height: { xs: 70, sm: 84 },
             borderRadius: '14px',
-            bgcolor: !isPaid && appointment.isScheduled ? '#e5f8f3' : '#f8fafc',
+            bgcolor: !isPaid && appointment.isScheduled ? '#ecfdf5' : '#f8fafc',
             border: '1px solid',
             borderColor: !isPaid && appointment.isScheduled ? 'primary.main' : '#e2e8f0',
             color: !isPaid && appointment.isScheduled ? 'primary.main' : '#475569',
@@ -215,10 +215,10 @@ export function AppointmentCard({
               px: 2.5,
               py: 1,
               gap: 1,
-              bgcolor: 'var(--surface-container-low, #f0fdf9)',
-              borderColor: 'var(--border-subtle, #c4ded7)',
+              bgcolor: 'var(--surface-container-low, #f8fafc)',
+              borderColor: 'var(--border-subtle, #e2e8f0)',
               '&:hover': {
-                bgcolor: '#e5f8f3',
+                bgcolor: '#ecfdf5',
               },
             }}
           >
