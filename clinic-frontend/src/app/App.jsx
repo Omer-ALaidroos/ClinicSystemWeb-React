@@ -9,7 +9,7 @@ import ProtectedRoute from '../components/shared/ProtectedRoute';
 import DashboardLayout from '../layouts/DashboardLayout';
 
 // Admin Pages
-import AdminDashboardPage from '../features/admin/pages/DashboardPage';
+import AdminDashboardPage from '../features/admin/dashboard/DashboardPage';
 import DoctorsPage from '../features/admin/doctors/DoctorsPage';
 import SpecialityPage from '../features/admin/speciality/SpecialityPage';
 import ReceptionistsPage from '../features/admin/receptionists/ReceptionistsPage';
